@@ -27,13 +27,4 @@ Complète des lignes pour gagner des flous :
 
 Les skins disponibles sont Classique, Zellige, Néon et Or. Les flous, le record et les skins achetés sont enregistrés dans le navigateur avec `localStorage`.
 
-## Publier sur GitHub Pages
-1. Crée un nouveau dépôt GitHub, par exemple `zellige-tetris`.
-2. Ajoute `index.html`, `style.css`, `script.js` et `README.md` à la racine du dépôt.
-3. Va dans **Settings → Pages**.
-4. Dans **Build and deployment**, choisis **Deploy from a branch**.
-5. Sélectionne la branche `main` et le dossier `/ (root)`, puis clique sur **Save**.
-6. Après publication, GitHub affichera l'adresse de ton jeu dans la section Pages.
 
-## Note
-Les flous sont des points virtuels dans le jeu, sans valeur monétaire réelle. La progression est sauvegardée sur le navigateur et l'appareil utilisés.
