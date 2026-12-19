@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1e4a">
+  <meta name="description" content="Zellige Tetris — un jeu de blocs inspiré des couleurs et motifs marocains.">
+  <title>Zellige Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <p class="eyebrow">UN JEU AUX COULEURS DU MAROC</p>
+        <h1>ZELLIGE <span>TETRIS</span></h1>
+      </div>
+      <div class="wallet"><span>◆</span><strong id="coins">0</strong><small>FLOUS</small></div>
+    </header>
+
+    <section class="game-layout" aria-label="Jeu Tetris">
+      <div class="board-column">
+        <div class="board-top"><span>PLATEAU DE JEU</span><span id="status">PRÊT</span></div>
+        <div class="board-shell">
+          <canvas id="board" width="300" height="600" aria-label="Plateau de jeu Tetris"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <div class="ornament">✦</div>
+              <h2 id="overlay-title">Prête à jouer ?</h2>
+              <p id="overlay-text">Aligne les blocs, complète les lignes et gagne des flous pour débloquer des skins.</p>
+              <button id="start" class="primary-btn">COMMENCER <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="touch-pad" aria-label="Commandes tactiles">
+          <button data-action="left" aria-label="Déplacer à gauche">◀</button>
+          <button data-action="rotate" aria-label="Tourner">⟳</button>
+          <button data-action="right" aria-label="Déplacer à droite">▶</button>
+          <button data-action="down" aria-label="Descendre">▼</button>
+          <button data-action="drop" aria-label="Chute rapide">⤓</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="stats-grid">
+          <div class="stat-card"><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="stat-card"><span>RECORD</span><strong id="best">0</strong></div>
+          <div class="stat-card"><span>LIGNES</span><strong id="lines">0</strong></div>
+          <div class="stat-card"><span>NIVEAU</span><strong id="level">1</strong></div>
+        </section>
+
+        <section class="panel next-panel">
+          <div class="panel-heading"><strong>PROCHAIN BLOC</strong><span>NEXT</span></div>
+          <canvas id="next" width="140" height="100" aria-label="Aperçu du prochain bloc"></canvas>
+        </section>
+
+        <section class="panel controls-panel">
+          <div class="panel-heading"><strong>COMMANDES</strong></div>
+          <p><kbd>←</kbd> <kbd>→</kbd> Déplacer</p>
+          <p><kbd>↑</kbd> Tourner</p>
+          <p><kbd>↓</kbd> Descendre</p>
+          <p><kbd>ESPACE</kbd> Chute rapide</p>
+          <p><kbd>P</kbd> Pause</p>
+        </section>
+
+        <button id="pause" class="secondary-btn" disabled>Ⅱ &nbsp; PAUSE</button>
+
+        <section class="panel shop-panel">
+          <div class="panel-heading"><strong>BOUTIQUE DES SKINS</strong><span>✦ STYLE</span></div>
+          <div id="shop"></div>
+        </section>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <footer><span>◆ ZELLIGE TETRIS</span><span>FAIT AVEC PASSION AU MAROC</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0f1e4a;
+  --panel: #18296a;
+  --panel-light: #20347e;
+  --tile: #f3ead3;
+  --gold: #f0b429;
+  --mint: #3fb68b;
+  --ink: #0a1233;
+  --muted: #aab6d9;
+  --border: rgba(240,180,41,.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 24px 16px;
+  background: radial-gradient(circle at 50% -15%, #293d83 0, transparent 45%), var(--bg);
+  color: var(--tile); font-family: 'Outfit', sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+.app { max-width: 850px; margin: 0 auto; }
+.header {
+  display: flex; align-items: center; gap: 14px; padding: 0 0 20px;
+  border-bottom: 1px solid rgba(243,234,211,.15); margin-bottom: 22px;
+}
+.brand-mark {
+  width: 46px; height: 46px; display: grid; place-items: center;
+  color: var(--ink); background: var(--gold); font-size: 26px;
+  transform: rotate(45deg); border-radius: 7px; flex: 0 0 auto;
+}
+.eyebrow { margin: 0 0 4px; color: var(--gold); font: 10px 'DM Mono', monospace; letter-spacing: 2px; }
+h1 { margin: 0; font: 800 clamp(20px,4vw,30px) 'Playfair Display', serif; letter-spacing: 1px; }
+h1 span { color: var(--gold); }
+.wallet {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  padding: 10px 13px; border: 1px solid var(--border); border-radius: 8px;
+  background: rgba(10,18,51,.45); color: var(--gold); font-family: 'DM Mono', monospace;
+}
+.wallet strong { color: var(--tile); font-size: 16px; }
+.wallet small { color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+.game-layout { display: grid; grid-template-columns: minmax(270px, 320px) minmax(250px, 1fr); gap: 22px; justify-content: center; }
+.board-column { min-width: 0; }
+.board-top,.panel-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--muted); font: 10px 'DM Mono', monospace; letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+#status { color: var(--mint); }
+.board-shell {
+  position: relative; width: 100%; max-width: 308px; margin: 0 auto;
+  padding: 4px; border: 3px solid var(--gold); border-radius: 5px;
+  background: var(--ink); box-shadow: 0 12px 35px #050a20aa, 0 0 24px #f0b42912;
+}
+#board { display: block; width: 100%; height: auto; background: var(--ink); }
+.overlay {
+  position: absolute; inset: 4px; display: grid; place-items: center;
+  padding: 18px; text-align: center; background: rgba(7,14,42,.88);
+  backdrop-filter: blur(3px);
+}
+.overlay.hidden { display: none; }
+.overlay-card { max-width: 230px; }
+.ornament { color: var(--gold); font-size: 35px; margin-bottom: 7px; }
+.overlay h2 { font: 700 25px 'Playfair Display',serif; margin: 0 0 9px; }
+.overlay p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 18px; }
+.primary-btn {
+  width: 100%; border: 0; border-radius: 4px; padding: 12px 14px;
+  background: var(--gold); color: var(--ink); font-weight: 700; font-size: 11px; letter-spacing: 1px;
+}
+.primary-btn span { margin-left: 12px; font-size: 16px; }
+.sidebar { display: flex; flex-direction: column; gap: 12px; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.stat-card,.panel {
+  background: linear-gradient(145deg,var(--panel),#15245d);
+  border: 1px solid var(--border); border-radius: 6px; padding: 12px;
+}
+.stat-card span { display: block; color: var(--muted); font: 9px 'DM Mono',monospace; letter-spacing: 1px; margin-bottom: 6px; }
+.stat-card strong { color: var(--gold); font: 500 21px 'DM Mono',monospace; }
+.panel-heading { margin-bottom: 8px; }
+.panel-heading strong { color: var(--tile); font-size: 10px; }
+.panel-heading span { color: var(--gold); font-size: 9px; }
+#next { display: block; width: 140px; height: 100px; margin: 0 auto; }
+.controls-panel p { display: flex; align-items: center; gap: 7px; margin: 7px 0; color: var(--muted); font-size: 11px; }
+kbd { display: inline-grid; place-items: center; min-width: 22px; height: 21px; padding: 0 5px; border: 1px solid #52649c; border-radius: 3px; color: var(--tile); background: #263a7e; font: 9px 'DM Mono',monospace; }
+.secondary-btn {
+  border: 1px solid var(--border); border-radius: 4px; padding: 11px;
+  color: var(--tile); background: #223678; font-weight: 700; font-size: 11px; letter-spacing: 1px;
+}
+.secondary-btn:disabled { opacity: .4; cursor: not-allowed; }
+#shop { display: flex; flex-direction: column; gap: 7px; }
+.skin-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.skin-row canvas { width: 34px; height: 34px; border: 1px solid var(--tile); border-radius: 3px; flex: 0 0 auto; }
+.skin-name { flex: 1; font-size: 11px; }
+.skin-price { color: var(--muted); font: 9px 'DM Mono',monospace; }
+.skin-row button {
+  min-width: 76px; padding: 6px 7px; border: 1px solid #6575a8; border-radius: 3px;
+  background: var(--tile); color: var(--ink); font-size: 9px; font-weight: 700;
+}
+.skin-row button.selected { background: var(--mint); border-color: var(--mint); }
+.skin-row button:disabled { opacity: .4; cursor: not-allowed; }
+.message { min-height: 18px; margin: 0; color: var(--gold); font: 11px 'DM Mono',monospace; }
+.touch-pad { display: none; }
+footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(243,234,211,.15); color: #8795c2; font: 9px 'DM Mono',monospace; letter-spacing: 1px; }
+
+@media (max-width: 650px) {
+  body { padding: 16px 12px; }
+  .game-layout { grid-template-columns: minmax(0,320px); gap: 15px; }
+  .board-shell { max-width: min(100%,308px); }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+  .stats-grid,.shop-panel,.message,.secondary-btn { grid-column: 1 / -1; }
+  .next-panel { min-height: 130px; }
+  .controls-panel { display: none; }
+  .touch-pad { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; max-width: 308px; margin: 10px auto 0; }
+  .touch-pad button { min-height: 43px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); color: var(--gold); font-size: 19px; touch-action: manipulation; }
+  .touch-pad button:active { background: var(--gold); color: var(--ink); }
+  footer { font-size: 8px; }
+}
+@media (max-width: 370px) {
+  .eyebrow { font-size: 8px; }
+  .wallet { padding: 8px; gap: 5px; }
+}
